@@ -11,11 +11,11 @@
   --color-dark-bg: #1a2f23;        /* Deep dark green */
   --color-sage: #8b9a7f;           /* Muted sage green */
   --color-cream: #f5f2ed;          /* Warm cream */
-  
+
   /* Typography */
   --font-primary: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --font-serif: "Georgia", "Garamond", serif;
-  
+
   /* Spacing (8px grid) */
   --space-xs: 4px;
   --space-sm: 8px;
@@ -24,18 +24,18 @@
   --space-xl: 32px;
   --space-2xl: 48px;
   --space-3xl: 64px;
-  
+
   /* Shadows (luxury depth) */
   --shadow-sm: 0 2px 8px rgba(45, 90, 63, 0.06);
   --shadow-md: 0 8px 24px rgba(45, 90, 63, 0.1);
   --shadow-lg: 0 16px 40px rgba(45, 90, 63, 0.12);
   --shadow-xl: 0 24px 64px rgba(45, 90, 63, 0.15);
-  
+
   /* Border Radius */
   --radius-sm: 8px;
   --radius-md: 12px;
   --radius-lg: 16px;
-  
+
   /* Transitions */
   --transition-fast: 0.2s cubic-bezier(0.4, 0.0, 0.2, 1);
   --transition-normal: 0.3s cubic-bezier(0.4, 0.0, 0.2, 1);
@@ -1952,3 +1952,618 @@ form button:active {
 }
 
 @keyframes toastSlideIn { from { bottom: -100px; opacity: 0; } to { bottom: 20px; opacity: 1; } } @keyframes toastSlideOut { from { bottom: 20px; opacity: 1; } to { bottom: -100px; opacity: 0; } } .toast-notification { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); padding: 16px 24px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg); color: #fff; z-index: 9999; font-weight: 500; font-family: var(--font-primary); display: flex; align-items: center; gap: 12px; animation: toastSlideIn 0.3s ease-out forwards;  } .toast-notification.toast-success { background-color: var(--color-primary); } .toast-notification.toast-error { background-color: #d93838; } .toast-notification.toast-hide { animation: toastSlideOut 0.3s ease-in forwards; }
+
+
+/* =========================================================
+   HERBAL KNOWLEDGE CENTRE
+========================================================= */
+
+.wellness-guide {
+    --wellness-forest: #263D2C;
+    --wellness-green: #547A50;
+    --wellness-dark: #36583A;
+    --wellness-cream: #F4F5EC;
+    --wellness-muted: #647064;
+    --wellness-border: #E3E9DF;
+
+    background: #FFFFFF;
+    padding: 80px 24px;
+    color: var(--wellness-forest);
+    scroll-margin-top: 90px;
+}
+
+.wellness-guide__inner {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.wellness-guide .section-label {
+    color: var(--wellness-green);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    margin: 0 0 14px;
+    text-align: inherit;
+}
+
+
+/* =========================================================
+   INTRODUCTION
+========================================================= */
+
+.wellness-guide__intro {
+    max-width: 820px;
+    margin: 0 auto 38px;
+    text-align: center;
+}
+
+.wellness-guide__intro h2 {
+    color: var(--wellness-forest);
+    font-size: clamp(30px, 4.5vw, 52px);
+    font-weight: 750;
+    line-height: 1.15;
+    letter-spacing: -1px;
+    margin-bottom: 18px;
+}
+
+.wellness-guide__lead {
+    color: var(--wellness-muted);
+    font-size: 16px;
+    line-height: 1.8;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.wellness-guide__actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 28px;
+}
+
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+
+.wellness-guide__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 48px;
+    padding: 0 24px;
+
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+
+    transition: all 0.25s ease;
+    cursor: pointer;
+}
+
+.wellness-guide__button:hover {
+    transform: translateY(-2px);
+}
+
+.wellness-guide__button:focus-visible {
+    outline: 3px solid #91B88B;
+    outline-offset: 3px;
+}
+
+.primary-button {
+    background: var(--wellness-dark);
+    color: #FFFFFF;
+    border: 1px solid var(--wellness-dark);
+}
+
+.primary-button:hover {
+    background: var(--wellness-forest);
+}
+
+.secondary-button {
+    background: #FFFFFF;
+    color: var(--wellness-forest);
+    border: 1px solid #CCD8C9;
+}
+
+.secondary-button:hover {
+    background: var(--wellness-cream);
+}
+
+
+/* =========================================================
+   FEATURED IMAGE
+========================================================= */
+
+.wellness-guide__visual {
+    position: relative;
+    width: 100%;
+    height: clamp(220px, 30vw, 360px);
+
+    overflow: hidden;
+    border-radius: 18px;
+
+    background: var(--wellness-cream);
+    box-shadow: 0 18px 44px rgba(38, 61, 44, 0.10);
+}
+
+.wellness-guide__visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+
+    transition: transform 0.5s ease;
+}
+
+.wellness-guide__visual:hover img {
+    transform: scale(1.04);
+}
+
+.visual-caption {
+    position: absolute;
+    left: 20px;
+    bottom: 20px;
+
+    padding: 13px 18px;
+    border-radius: 8px;
+
+    background: rgba(255, 255, 255, 0.93);
+    color: var(--wellness-forest);
+
+    font-size: 12px;
+    font-weight: 700;
+    backdrop-filter: blur(8px);
+}
+
+
+/* =========================================================
+   EDUCATIONAL GUIDES
+========================================================= */
+
+.wellness-guide__articles {
+    padding-top: 75px;
+    scroll-margin-top: 100px;
+}
+
+.wellness-guide__heading {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.wellness-guide__heading h3 {
+    color: var(--wellness-forest);
+    font-size: clamp(25px, 3vw, 36px);
+    margin-bottom: 12px;
+}
+
+.wellness-guide__heading > p:last-child {
+    color: var(--wellness-muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+.wellness-guide__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+}
+
+
+/* =========================================================
+   EDUCATIONAL CARDS
+========================================================= */
+
+.wellness-article {
+    display: flex;
+    flex-direction: column;
+
+    min-height: 300px;
+    padding: 25px 22px;
+
+    background: #FFFFFF;
+    border: 1px solid var(--wellness-border);
+    border-radius: 13px;
+
+    box-shadow: 0 8px 24px rgba(38, 61, 44, 0.045);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.wellness-article:hover {
+    transform: translateY(-5px);
+    border-color: #CBD9C7;
+    box-shadow: 0 16px 34px rgba(38, 61, 44, 0.10);
+}
+
+.article-icon {
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 12px;
+    margin-bottom: 22px;
+
+    background: var(--wellness-cream);
+    color: var(--wellness-dark);
+
+    font-size: 20px;
+}
+
+.wellness-article > span {
+    color: var(--wellness-green);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    margin-bottom: 10px;
+}
+
+.wellness-article h4 {
+    color: var(--wellness-forest);
+    font-size: 17px;
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.wellness-article > p {
+    color: var(--wellness-muted);
+    font-size: 13px;
+    line-height: 1.75;
+    margin-bottom: 22px;
+}
+
+.read-guide-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    align-self: flex-start;
+    margin-top: auto;
+
+    border: none;
+    padding: 0;
+
+    background: transparent;
+    color: var(--wellness-dark);
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+
+    cursor: pointer;
+}
+
+.read-guide-btn:hover {
+    color: var(--wellness-green);
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   CONSULTATION CTA
+========================================================= */
+
+.wellness-guide__cta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+
+    margin-top: 55px;
+    padding: 38px;
+
+    background: var(--wellness-forest);
+    border-radius: 16px;
+    color: #FFFFFF;
+}
+
+.cta-content {
+    flex: 1;
+}
+
+.wellness-guide__cta .section-label {
+    color: #C4D9B9;
+}
+
+.cta-content h3 {
+    color: #FFFFFF;
+    font-size: clamp(21px, 2.5vw, 28px);
+    margin-bottom: 10px;
+}
+
+.cta-content > p:last-child {
+    color: #D7E2D5;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.cta-actions {
+    min-width: 210px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 14px;
+}
+
+.cta-button {
+    background: #FFFFFF;
+    color: var(--wellness-forest);
+}
+
+.whatsapp-guide-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    color: #E1EDDD;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.whatsapp-guide-btn:hover {
+    color: #FFFFFF;
+    text-decoration: underline;
+}
+
+
+/* =========================================================
+   WELLNESS ENQUIRY FORM
+========================================================= */
+
+.wellness-enquiry {
+    margin-top: 65px;
+    padding: 38px;
+
+    background: var(--wellness-cream);
+    border: 1px solid var(--wellness-border);
+    border-radius: 16px;
+}
+
+.enquiry-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 30px;
+}
+
+.enquiry-heading h3 {
+    color: var(--wellness-forest);
+    font-size: clamp(23px, 3vw, 32px);
+    margin-bottom: 10px;
+}
+
+.enquiry-heading > p:last-child {
+    color: var(--wellness-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+
+/* Form layout */
+
+#wellnessEnquiryForm {
+    display: block;
+    width: 100%;
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 28px;
+
+    background: #FFFFFF;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(38, 61, 44, 0.06);
+    box-sizing: border-box;
+}
+
+.enquiry-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+#wellnessEnquiryForm .form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin-bottom: 20px;
+}
+
+#wellnessEnquiryForm label {
+    display: block;
+    color: var(--wellness-forest);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    margin-bottom: 9px;
+    text-align: left;
+}
+
+#wellnessEnquiryForm input,
+#wellnessEnquiryForm select,
+#wellnessEnquiryForm textarea {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+
+    padding: 14px;
+    border: 1px solid #DDE3DA;
+    border-radius: 8px;
+
+    background: #FFFFFF;
+    color: #333333;
+
+    font-family: inherit;
+    font-size: 14px;
+
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#wellnessEnquiryForm input:focus,
+#wellnessEnquiryForm select:focus,
+#wellnessEnquiryForm textarea:focus {
+    outline: none;
+    border-color: var(--wellness-green);
+
+    box-shadow: 0 0 0 3px rgba(84, 122, 80, 0.12);
+}
+
+#wellnessEnquiryForm textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.enquiry-submit-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    width: 100%;
+    padding: 15px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: var(--wellness-dark);
+    color: #FFFFFF;
+
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.enquiry-submit-btn:hover {
+    background: var(--wellness-forest);
+    transform: translateY(-2px);
+}
+
+.enquiry-note {
+    color: #778176;
+    font-size: 11px;
+    line-height: 1.7;
+    text-align: center;
+    margin-top: 16px;
+}
+
+
+/* =========================================================
+   HEALTH DISCLAIMER
+========================================================= */
+
+.wellness-disclaimer {
+    max-width: 900px;
+    margin: 25px auto 0;
+
+    color: #778176;
+    font-size: 11px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+
+/* =========================================================
+   TABLET RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 1024px) {
+
+    .wellness-guide__grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .wellness-guide__cta {
+        align-items: flex-start;
+    }
+
+}
+
+
+/* =========================================================
+   MOBILE RESPONSIVENESS
+========================================================= */
+
+@media (max-width: 600px) {
+
+    .wellness-guide {
+        padding: 55px 18px;
+    }
+
+    .wellness-guide__intro h2 {
+        letter-spacing: -0.5px;
+    }
+
+    .wellness-guide__actions {
+        flex-direction: column;
+    }
+
+    .wellness-guide__button {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .wellness-guide__visual {
+        height: 220px;
+        border-radius: 12px;
+    }
+
+    .visual-caption {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+        text-align: center;
+        font-size: 10px;
+    }
+
+    .wellness-guide__articles {
+        padding-top: 55px;
+    }
+
+    .wellness-guide__grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .wellness-article {
+        min-height: 0;
+    }
+
+    .wellness-guide__cta {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 25px 20px;
+        gap: 20px;
+    }
+
+    .cta-actions {
+        width: 100%;
+    }
+
+    .wellness-enquiry {
+        margin-top: 45px;
+        padding: 20px 14px;
+    }
+
+    #wellnessEnquiryForm {
+        padding: 18px 14px;
+    }
+
+    .enquiry-form-grid {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+}
