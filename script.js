@@ -8,14 +8,14 @@ const navbar = document.querySelector('.navbar');
 
 window.addEventListener('scroll', () => {
   let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-  
+
   // Add scrolled class for styling changes
   if (scrollTop > 100) {
     navbar.classList.add('scrolled');
   } else {
     navbar.classList.remove('scrolled');
   }
-  
+
   lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
 });
 
@@ -24,7 +24,7 @@ function toggleMenu() {
   const navLinks = document.querySelector('.nav-links');
   const hamburger = document.querySelector('.hamburger');
   navLinks.classList.toggle('active');
-  
+
   if (navLinks.classList.contains('active')) {
     hamburger.innerHTML = '<i class="fas fa-times"></i>';
   } else {
@@ -132,11 +132,11 @@ function nextStep(step, value) {
     return;
   }
   userSelections[`step${step}`] = value;
-  
+
   // Fade out current step
   const currentElement = document.getElementById(`step${step}`);
   currentElement.style.animation = 'fadeOut 0.3s ease-out';
-  
+
   setTimeout(() => {
     currentElement.classList.add("hidden");
     const nextElement = document.getElementById(`step${step + 1}`);
@@ -198,21 +198,6 @@ function cancel() {
 }
 
 // ═══════════════════════════════════════════════════════════════════════
-// WHATSAPP FLOATING ICON - PULSE ANIMATION
-// ═══════════════════════════════════════════════════════════════════════
-
-window.addEventListener("scroll", () => {
-  const whatsappIcon = document.querySelector(".whatsapp-float");
-  if (whatsappIcon) {
-    whatsappIcon.style.transition = "transform 0.3s ease";
-    whatsappIcon.style.transform = "scale(1.05)";
-    setTimeout(() => {
-      whatsappIcon.style.transform = "scale(1)";
-    }, 300);
-  }
-});
-
-// ═══════════════════════════════════════════════════════════════════════
 // COUNTER ANIMATION - HIGHLIGHTS SECTION
 // ═══════════════════════════════════════════════════════════════════════
 
@@ -266,12 +251,12 @@ document.addEventListener("DOMContentLoaded", () => {
 function formToJSON(form) {
   const formData = new FormData(form);
   const data = {};
-  
+
   // Handle regular form fields
   for (let [key, value] of formData.entries()) {
     data[key] = value;
   }
-  
+
   // Handle additional fields that might not be in FormData
   const inputs = form.querySelectorAll('input, select, textarea');
   inputs.forEach(input => {
@@ -282,7 +267,7 @@ function formToJSON(form) {
       data[input.id] = input.value;
     }
   });
-  
+
   return data;
 }
 
@@ -296,11 +281,11 @@ async function submitToFormspree(form, formData) {
     },
     body: JSON.stringify(formData)
   });
-  
+
   if (!response.ok) {
     throw new Error(`HTTP error! status: ${response.status}`);
   }
-  
+
   return response.json();
 }
 
@@ -341,14 +326,14 @@ async function submitToFormspree(form, formData) {
       }
 
       showMessage('Sending message...', true);
-      
+
       try {
         // Convert form data to JSON
         const formData = formToJSON(form);
-        
+
         // Submit to Formspree
         await submitToFormspree(form, formData);
-        
+
         showMessage('Your message has been sent successfully! Thank you for contacting us.', true);
         form.reset();
       } catch (error) {
@@ -359,47 +344,7 @@ async function submitToFormspree(form, formData) {
   }
 }());
 
-// ═══════════════════════════════════════════════════════════════════════
-// ORDER FORM SUBMISSION (Product Recommender section)
-// ═══════════════════════════════════════════════════════════════════════
 
-(function () {
-  const orderForm = document.getElementById('orderForm');
-
-  if (orderForm) {
-    orderForm.addEventListener('submit', async function (e) {
-      e.preventDefault();
-
-      const submitBtn = orderForm.querySelector('button[type="submit"]');
-      const originalText = submitBtn.textContent;
-      submitBtn.textContent = 'Sending…';
-      submitBtn.disabled = true;
-
-      try {
-        const response = await fetch(orderForm.action, {
-          method: 'POST',
-          body: new FormData(orderForm),
-          headers: { 'Accept': 'application/json' }
-        });
-
-        if (response.ok) {
-          alert('We have received your order, our team is working to reach you out soon.');
-          orderForm.reset();
-          // Reset quiz state back to step 1
-          cancel();
-        } else {
-          alert('There was a problem submitting your order. Please try again.');
-        }
-      } catch (err) {
-        console.error('Order form submission error:', err);
-        alert('There was a problem submitting your order. Please try again.');
-      } finally {
-        submitBtn.textContent = originalText;
-        submitBtn.disabled = false;
-      }
-    });
-  }
-}());
 
 // ═══════════════════════════════════════════════════════════════════════
 // APPOINTMENT FORM SUBMISSION
@@ -407,11 +352,11 @@ async function submitToFormspree(form, formData) {
 
 (function () {
   const appointmentForm = document.querySelector('.appointment-form');
-  
+
   if (appointmentForm) {
     appointmentForm.addEventListener('submit', async function (e) {
       e.preventDefault();
-      
+
       // Get form elements
       const nameInput = this.querySelector('#full-name');
       const emailInput = this.querySelector('#email');
@@ -420,7 +365,7 @@ async function submitToFormspree(form, formData) {
       const dateInput = this.querySelector('#date');
       const timeInput = this.querySelector('#time');
       const additionalInfoInput = this.querySelector('#additional-info');
-      
+
       // Validate required fields
       const name = nameInput?.value?.trim();
       const email = emailInput?.value?.trim();
@@ -428,7 +373,7 @@ async function submitToFormspree(form, formData) {
       const service = serviceInput?.value?.trim();
       const date = dateInput?.value?.trim();
       const time = timeInput?.value?.trim();
-      
+
       if (!name || !email || !phone || !service || !date || !time) {
         alert('Please fill in all required fields.');
         return;
@@ -440,20 +385,20 @@ async function submitToFormspree(form, formData) {
         alert('Please enter a valid email address.');
         return;
       }
-      
+
       // Show loading state
       const submitBtn = this.querySelector('button[type="submit"]');
       const originalBtnText = submitBtn.textContent;
       submitBtn.textContent = 'Booking...';
       submitBtn.disabled = true;
-      
+
       try {
         // Convert form data to JSON
         const formData = formToJSON(this);
-        
+
         // Submit to Formspree
         await submitToFormspree(this, formData);
-        
+
         alert('Your appointment has been booked successfully! We will contact you within 24 hours to confirm.');
         this.reset();
       } catch (error) {
@@ -501,7 +446,7 @@ const translations = {
     'nav-products': 'Products',
     'nav-testimonials': 'Testimonials',
     'nav-contact': 'Contact',
-    
+
     // Buttons
     'btn-call-now': 'Call Now',
     'btn-book-appointment': 'Book Appointment',
@@ -509,38 +454,38 @@ const translations = {
     'btn-explore-products': 'Explore Products',
     'btn-book-appointment-submit': 'Book Appointment',
     'btn-send-message': 'Send Message',
-    
+
     // Hero Section
     'hero-subtitle': 'Natural Healing Solutions',
     'hero-title': 'Welcome to Natural Herbal<br>Clinic',
     'hero-description': 'Traditional African herbal medicine meets modern wellness.<br />Experience natural healing for a healthier life.',
-    
+
     // Features
     'feature-natural': '100% Natural',
     'feature-expert': 'Expert Herbalists',
     'feature-proven': 'Proven Results',
-    
+
     // About Section
     'about-label': 'About us',
     'about-title': 'Your Partner in Natural Health',
     'about-description': 'At Natural Herbal Clinic, we blend traditional African herbal wisdom with modern wellness practices to provide holistic healing solutions.',
-    
+
     // Services Section
     'services-label': 'Our Services',
     'services-title': 'Natural Healing Solutions',
     'services-intro': 'Discover our comprehensive range of herbal treatments and wellness services.',
-    
+
     // Testimonials
     'testimonials-title': 'Testimonials',
     'testimonials-subtitle': 'What Our Clients Say',
     'testimonials-description': 'Real stories from people who have experienced natural healing.',
-    
+
     // Appointment Booking
     'appointment-title': 'Book Appointment',
     'appointment-heading': 'Schedule Your Consultation',
     'appointment-description': 'Take the first step towards natural healing. Book your personalized consultation today.',
     'appointment-confirmation': "We'll contact you within 24 hours to confirm your appointment.",
-    
+
     // Form Labels
     'form-label-name': 'Full Name',
     'form-label-email': 'Email',
@@ -549,20 +494,20 @@ const translations = {
     'form-label-date': 'Date',
     'form-label-time': 'Time',
     'form-label-additional': 'Additional Information',
-    
+
     // Form Placeholders
     'form-placeholder-name': 'Enter your full name',
     'form-placeholder-email': 'your@email.com',
     'form-placeholder-phone': '+255 XXX XXX XXX',
     'form-placeholder-time': 'Select time',
     'form-placeholder-additional': 'Additional Information',
-    
+
     // Contact Section
     'contact-prelink': 'Get In Touch',
     'contact-title': 'Contact Us',
     'contact-lead': 'Have questions? We are here to help you on your journey to natural wellness.',
     'visit-title': 'Visit Our Clinic',
-    
+
     // Contact Form
     'form-title': 'Send Us a Message',
     'form-subtitle': 'Fill the form below and we will reply as soon as possible.',
@@ -577,7 +522,7 @@ const translations = {
     'contact-form-subject-placeholder': 'Reason for contact',
     'contact-form-message-placeholder': 'Write your message here'
   },
-  
+
   sw: {
     // Navigation
     'nav-home': 'Nyumbani',
@@ -586,7 +531,7 @@ const translations = {
     'nav-products': 'Bidhaa',
     'nav-testimonials': 'Ushuhuda',
     'nav-contact': 'Wasiliana',
-    
+
     // Buttons
     'btn-call-now': 'Piga Simu',
     'btn-book-appointment': 'Ratibu Miadi',
@@ -594,38 +539,38 @@ const translations = {
     'btn-explore-products': 'Chunguza Bidhaa',
     'btn-book-appointment-submit': 'Ratibu Miadi',
     'btn-send-message': 'Tuma Ujumbe',
-    
+
     // Hero Section
     'hero-subtitle': 'Suluhisho za Uponyaji wa Asili',
     'hero-title': 'Karibu Natural Herbal<br>Clinic',
     'hero-description': 'Dawa za asili za Kiafrika zinakutana na ustawi wa kisasa.<br />Furahia uponyaji wa asili kwa maisha yenye afya zaidi.',
-    
+
     // Features
     'feature-natural': '100% ya Asili',
     'feature-expert': 'Wataalamu wa Mimea',
     'feature-proven': 'Matokeo ya Uhakika',
-    
+
     // About Section
     'about-label': 'Kutuhusu',
     'about-title': 'Mshirika Wako katika Afya ya Asili',
     'about-description': 'Katika Natural Herbal Clinic, tunachanganya hekima za jadi za mimea ya Kiafrika na mazoea ya kisasa ya ustawi ili kutoa suluhisho za uponyaji wa jumla.',
-    
+
     // Services Section
     'services-label': 'Huduma Zetu',
     'services-title': 'Suluhisho za Uponyaji wa Asili',
     'services-intro': 'Gundua mfumo wetu mkuu wa matibabu ya mimea na huduma za ustawi.',
-    
+
     // Testimonials
     'testimonials-title': 'Ushuhuda',
     'testimonials-subtitle': 'Wateja Wetu Wanasema Nini',
     'testimonials-description': 'Hadithi za kweli kutoka kwa watu waliopata uponyaji wa asili.',
-    
+
     // Appointment Booking
     'appointment-title': 'Ratibu Miadi',
     'appointment-heading': 'Panga Ushauri Wako',
     'appointment-description': 'Chukua hatua ya kwanza kuelekea uponyaji wa asili. Ratibu ushauri wako wa kibinafsi leo.',
     'appointment-confirmation': 'Tutawasiliana nawe ndani ya masaa 24 ili kuthibitisha miadi yako.',
-    
+
     // Form Labels
     'form-label-name': 'Jina Kamili',
     'form-label-email': 'Barua Pepe',
@@ -634,20 +579,20 @@ const translations = {
     'form-label-date': 'Tarehe',
     'form-label-time': 'Muda',
     'form-label-additional': 'Maelezo ya Ziada',
-    
+
     // Form Placeholders
     'form-placeholder-name': 'Ingiza jina lako kamili',
     'form-placeholder-email': 'barua@pepe.com',
     'form-placeholder-phone': '+255 XXX XXX XXX',
     'form-placeholder-time': 'Chagua muda',
     'form-placeholder-additional': 'Maelezo ya Ziada',
-    
+
     // Contact Section
     'contact-prelink': 'Wasiliana',
     'contact-title': 'Wasiliana Nasi',
     'contact-lead': 'Una maswali? Tuko hapa kukusaidia katika safari yako ya ustawi wa asili.',
     'visit-title': 'Tembelea Kliniki Yetu',
-    
+
     // Contact Form
     'form-title': 'Tutumie Ujumbe',
     'form-subtitle': 'Jaza fomu iliyo hapa chini na tutajibu haraka iwezekanavyo.',
@@ -671,10 +616,10 @@ let currentLanguage = localStorage.getItem('preferred-language') || 'en';
 function initializeI18n() {
   // Set initial language buttons state
   updateLanguageButtons();
-  
+
   // Apply saved language
   translatePage(currentLanguage);
-  
+
   // Add event listeners to language buttons
   document.querySelectorAll('.lang-btn').forEach(button => {
     button.addEventListener('click', function() {
@@ -708,7 +653,7 @@ function switchLanguage(lang) {
 // Translate page content
 function translatePage(lang) {
   const langData = translations[lang];
-  
+
   // Translate elements with data-i18n attributes
   document.querySelectorAll('[data-i18n]').forEach(element => {
     const key = element.getAttribute('data-i18n');
@@ -716,7 +661,7 @@ function translatePage(lang) {
       element.innerHTML = langData[key];
     }
   });
-  
+
   // Translate placeholders
   document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
     const key = element.getAttribute('data-i18n-placeholder');
@@ -734,3 +679,89 @@ document.addEventListener('DOMContentLoaded', function() {
   }, 100);
 });
 
+// ═══════════════════════════════════════════════════════════════════════
+// FORM HANDLING (FORMSPREE ONLY)
+// ═══════════════════════════════════════════════════════════════════════
+function showToast(message, type = 'success') {
+  let existingToast = document.querySelector('.toast-notification');
+  if (existingToast) existingToast.remove();
+
+  const toast = document.createElement('div');
+  toast.className = 'toast-notification toast-' + type;
+  toast.setAttribute('role', 'alert');
+  toast.innerHTML = (type === 'success' ? '✅ ' : '❌ ') + message;
+
+  document.body.appendChild(toast);
+
+  setTimeout(() => {
+    toast.classList.add('toast-hide');
+    setTimeout(() => toast.remove(), 400); // Wait for exit animation
+  }, 4000);
+}
+
+// ═══════════════════════════════════════════════════════════════════════
+// UNIFIED FORM SUBMISSION HANDLER
+// Handles all three forms: Order, Appointment, Contact
+// Implements submission to Formspree with proper validation
+// ═══════════════════════════════════════════════════════════════════════
+
+document.querySelectorAll('form[action^="https://formspree.io"]').forEach(form => {
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    // Step 1: Validate form using native HTML5 validation
+    if (!form.checkValidity()) {
+      console.warn('[Form] Validation failed - missing required fields');
+      form.reportValidity();
+      return;
+    }
+
+    console.log('[Form] Submission started', { formId: form.id, formAction: form.action });
+
+    // Step 2: Disable submit button and show loading state
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const originalText = submitBtn.innerText;
+    submitBtn.innerText = 'Sending...';
+    submitBtn.disabled = true;
+
+    // Step 3: Extract form data
+    const formData = new FormData(form);
+
+    try {
+      // Step 4: Execute submission to Formspree
+      console.log('[Submission] Sending to Formspree...');
+
+      const formspreeResponse = await fetch(form.action, {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      // Step 5: Check if Formspree succeeded
+      if (!formspreeResponse.ok) {
+        console.error('[Formspree] Request failed', { status: formspreeResponse.status });
+        showToast('❌ Submission failed. Please try again.', 'error');
+        return;
+      }
+
+      console.log('[Formspree] Successfully sent', { status: formspreeResponse.status });
+
+      // Step 6: Succeeded - show success message
+      showToast('✅ Your message has been sent successfully.');
+
+      // Step 7: Reset form to initial state
+      form.reset();
+      console.log('[Form] Reset to initial state');
+
+    } catch (err) {
+      console.error('[Submission] Error during form submission:', err);
+      showToast('❌ Something went wrong. Please try again.', 'error');
+
+    } finally {
+      // Always restore button state
+      submitBtn.innerText = originalText;
+      submitBtn.disabled = false;
+      console.log('[Form] Button restored to initial state');
+    }
+  });
+});
