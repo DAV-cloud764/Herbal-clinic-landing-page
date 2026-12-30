@@ -159,14 +159,14 @@
   />
 </head>
 <body>
-  
+
   <section id="home">
     <header class="navbar">
       <div class="logo">
         <img src="Assets/logo.webp" alt="Family Herbal Clinic Logo" />
         <div class="brand">
           <h1>Natural Herbal Clinic</h1>
-          
+
         </div>
       </div>
       <nav class="nav-links">
@@ -382,70 +382,455 @@
     </div>
   </section>
 
-  <section class="dave" id="product">
-<p class="section-label" id="product-recommender-label">Product Recommender</p>
-<h1 id="dave-h1">Find Your Perfect Herbal Solution</h1>
-<p id="find-solution">Answer a few questions to get a personalized herbal product recommendation.</p>
 
-<div class="card" id="step1">
-    <h3 id="dave-h3-step1">Question 1 of 3</h3>
-    <p id="dave-p-step1">What is your primary health concern?</p>
-    <button class="option-btn" onclick="nextStep(1, 'Digestive Issues')">Digestive Issues</button>
-    <button class="option-btn" onclick="nextStep(1, 'Low Energy & Fatigue')">Low Energy & Fatigue</button>
-    <button class="option-btn" onclick="nextStep(1, 'Weak Immune System')">Weak Immune System</button>
-    <button class="option-btn" onclick="nextStep(1, 'Stress & Anxiety')">Stress & Anxiety</button>
-    <button class="option-btn" onclick="nextStep(1, 'Skin Problems')">Skin Problems</button>
-</div>
+<section class="wellness-guide" id="product">
 
-<div class="card hidden" id="step2">
-    <h3 id="dave-h3-step2">Question 2 of 3</h3>
-    <p id="dave-p-step2">How active are you in your daily life?</p>
-    <button class="option-btn" onclick="nextStep(2, 'Very Active')">Very Active</button>
-    <button class="option-btn" onclick="nextStep(2, 'Moderately Active')">Moderately Active</button>
-    <button class="option-btn" onclick="nextStep(2, 'Mostly Sedentary')">Mostly Sedentary</button>
-    <button class="back-btn" onclick="prevStep(2)">Back</button>
-</div>
+    <!-- SECTION INTRODUCTION -->
+    <div class="wellness-guide__inner">
 
-<div class="card hidden" id="step3">
-    <h3 id="dave-h3-step3">Question 3 of 3</h3>
-    <p id="dave-p-step3">Select your age range:</p>
-    <button class="option-btn" onclick="showRecommendation('18–35')">18–35</button>
-    <button class="option-btn" onclick="showRecommendation('36–55')">36–55</button>
-    <button class="option-btn" onclick="showRecommendation('56+')">56+</button>
-    <button class="back-btn" onclick="prevStep(3)">Back</button>
-</div>
+        <div class="wellness-guide__intro">
 
-<div class="card hidden" id="recommendationSection">
-    <h3 id="dave-h3-recommendation">Your Herbal Recommendation</h3>
-    <p class="recommendation" id="recommendationText"></p>
-    <p id="dave-p-usage"><strong>Usage:</strong> Take 2 tablespoons daily after meals with warm water.</p>
-</div>
+            <p class="section-label">
+                KNOWLEDGE CENTRE
+            </p>
 
-<form id="orderForm" class="hidden" method="POST" action="https://formspree.io/f/xnjbzynl">
-    <input type="hidden" name="_subject" value="New Herbal Product Order">
-    <h3 id="order-now-h3">Order Now</h3>
-    <label for="order-name">Full Name</label>
-    <input type="text" id="order-name" name="fullName" placeholder="Full Name" required>
-    <label for="order-contact">Phone Number</label>
-    <input type="text" id="order-contact" name="phone" placeholder="Phone Number" required>
-    <label for="order-region">Region</label>
-    <select id="order-region" name="region" required>
-        <option value="">Select Region</option>
-        <option value="Dar es Salaam">Dar es Salaam</option>
-        <option value="Dodoma">Dodoma</option>
-        <option value="Arusha">Arusha</option>
-        <option value="Mwanza">Mwanza</option>
-        <option value="Mbeya">Mbeya</option>
-        <option value="Other">Other Regions</option>
-    </select>
-    <label for="order-email">Email (optional)</label>
-    <input type="email" id="order-email" name="email" placeholder="Email (optional)">
-    <label for="recommendationBox">Recommendation</label>
-    <textarea id="recommendationBox" name="recommendation" readonly></textarea>
-    <button type="submit">Submit</button>
-    <button type="button" id="cancelBtn" onclick="cancel()">Cancel</button>
-</form>
+            <h2>
+                Understand Herbal Wellness.
+                Make Informed Choices.
+            </h2>
+
+            <p class="wellness-guide__lead">
+                Explore educational resources about traditional
+                herbal knowledge, natural ingredients, and
+                responsible wellness practices.
+            </p>
+
+            <div class="wellness-guide__actions">
+
+                <a href="#appointment"
+                   class="wellness-guide__button primary-button">
+                    Book a Consultation →
+                </a>
+
+                <a href="#wellness-articles"
+                   class="wellness-guide__button secondary-button">
+                    Explore Our Guides
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- FEATURED IMAGE -->
+        <div class="wellness-guide__visual">
+
+            <img
+                src="Assets/a2.webp"
+                alt="Natural herbal ingredients"
+            >
+
+            <div class="visual-caption">
+                Knowledge • Care • Responsible Choices
+            </div>
+
+        </div>
+
+
+        <!-- EDUCATIONAL GUIDES -->
+        <div class="wellness-guide__articles"
+             id="wellness-articles">
+
+            <div class="wellness-guide__heading">
+
+                <p class="section-label">
+                    LEARN WITH US
+                </p>
+
+                <h3>
+                    Explore Our Knowledge Centre
+                </h3>
+
+                <p>
+                    Practical information to help you make
+                    informed wellness decisions.
+                </p>
+
+            </div>
+
+
+            <div class="wellness-guide__grid">
+
+                <!-- GUIDE 1 -->
+                <article class="wellness-article">
+
+                    <div class="article-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+
+                    <span>HERBAL KNOWLEDGE</span>
+
+                    <h4>
+                        Understanding Herbal Ingredients
+                    </h4>
+
+                    <p>
+                        Learn about common herbs, their
+                        traditional uses, and the importance
+                        of ingredient quality.
+                    </p>
+
+                    <button type="button"
+                            class="read-guide-btn"
+                            data-guide="ingredients">
+                        Read Guide →
+                    </button>
+
+                </article>
+
+
+                <!-- GUIDE 2 -->
+                <article class="wellness-article">
+
+                    <div class="article-icon">
+                        <i class="fas fa-mortar-pestle"></i>
+                    </div>
+
+                    <span>PRODUCT EDUCATION</span>
+
+                    <h4>
+                        Understanding Herbal Products
+                    </h4>
+
+                    <p>
+                        Discover how to understand product
+                        labels, ingredients, packaging and
+                        product information.
+                    </p>
+
+                    <button type="button"
+                            class="read-guide-btn"
+                            data-guide="products">
+                        Read Guide →
+                    </button>
+
+                </article>
+
+
+                <!-- GUIDE 3 -->
+                <article class="wellness-article">
+
+                    <div class="article-icon">
+                        <i class="fas fa-sun"></i>
+                    </div>
+
+                    <span>DAILY WELLNESS</span>
+
+                    <h4>
+                        Everyday Wellness Habits
+                    </h4>
+
+                    <p>
+                        Explore healthy routines involving
+                        nutrition, hydration, sleep and
+                        physical activity.
+                    </p>
+
+                    <button type="button"
+                            class="read-guide-btn"
+                            data-guide="wellness">
+                        Read Guide →
+                    </button>
+
+                </article>
+
+
+                <!-- GUIDE 4 -->
+                <article class="wellness-article">
+
+                    <div class="article-icon">
+                        <i class="fas fa-shield-heart"></i>
+                    </div>
+
+                    <span>SAFETY FIRST</span>
+
+                    <h4>
+                        Responsible Herbal Use
+                    </h4>
+
+                    <p>
+                        Understand important precautions,
+                        possible interactions and the need
+                        for professional guidance.
+                    </p>
+
+                    <button type="button"
+                            class="read-guide-btn"
+                            data-guide="safety">
+                        Read Guide →
+                    </button>
+
+                </article>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONVERSION SECTION -->
+        <div class="wellness-guide__cta">
+
+            <div class="cta-content">
+
+                <p class="section-label">
+                    PERSONAL GUIDANCE
+                </p>
+
+                <h3>
+                    Have Questions About Herbal Wellness?
+                </h3>
+
+                <p>
+                    Our team is available to help you understand
+                    our services and consultation process.
+                </p>
+
+            </div>
+
+            <div class="cta-actions">
+
+                <a href="#appointment"
+                   class="wellness-guide__button cta-button">
+                    Book a Consultation
+                </a>
+
+                <a
+                    href="https://wa.me/255620196710?text=Hello%20Natural%20Herbal%20Clinic.%20I%20would%20like%20to%20learn%20more%20about%20your%20consultation%20services."
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="whatsapp-guide-btn">
+
+                    <i class="fab fa-whatsapp"></i>
+                    Chat on WhatsApp
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- WELLNESS ENQUIRY FORM -->
+        <div class="wellness-enquiry">
+
+            <div class="enquiry-heading">
+
+                <p class="section-label">
+                    GET IN TOUCH
+                </p>
+
+                <h3>Have a Question? Talk to Us.</h3>
+
+                <p>
+                    Send us your enquiry and our team will
+                    get back to you as soon as possible.
+                </p>
+
+            </div>
+
+            <form
+                id="wellnessEnquiryForm"
+                action="https://formspree.io/f/xnjbzynl"
+                method="POST"
+            >
+
+                <input
+                    type="hidden"
+                    name="_subject"
+                    value="New Wellness Enquiry"
+                >
+
+                <div class="enquiry-form-grid">
+
+                    <div class="form-group">
+
+                        <label for="enquiry-name">
+                            Full Name *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="enquiry-name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="enquiry-phone">
+                            Phone Number *
+                        </label>
+
+                        <input
+                            type="tel"
+                            id="enquiry-phone"
+                            name="phone"
+                            placeholder="+255 XXX XXX XXX"
+                            required
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="enquiry-email">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            id="enquiry-email"
+                            name="_replyto"
+                            placeholder="your@email.com"
+                        >
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label for="enquiry-subject">
+                            Enquiry Subject *
+                        </label>
+
+                        <select
+                            id="enquiry-subject"
+                            name="enquiry_subject"
+                            required
+                        >
+
+                            <option value="">
+                                Select a subject
+                            </option>
+
+                            <option value="Herbal Education">
+                                Herbal Education
+                            </option>
+
+                            <option value="Product Information">
+                                Product Information
+                            </option>
+
+                            <option value="Consultation Services">
+                                Consultation Services
+                            </option>
+
+                            <option value="General Enquiry">
+                                General Enquiry
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="enquiry-message">
+                        Your Message *
+                    </label>
+
+                    <textarea
+                        id="enquiry-message"
+                        name="message"
+                        rows="5"
+                        placeholder="How can we help you?"
+                        required
+                    ></textarea>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="enquiry-submit-btn"
+                >
+                    Send Enquiry
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+
+                <p id="wellnessEnquiryStatus"
+           class="enquiry-status"
+           role="status"
+           aria-live="polite">
+           </p>
+
+
+
+            </form>
+
+        </div>
+
+
+
+        <!-- HEALTH DISCLAIMER -->
+
+
+    </div>
+
+
+<!-- EDUCATIONAL ARTICLE DIALOG -->
+<dialog id="wellnessGuideDialog"
+        class="wellness-dialog"
+        aria-labelledby="wellnessGuideTitle">
+
+    <div class="wellness-dialog__header">
+
+        <div>
+            <p class="section-label" id="wellnessGuideCategory">
+                KNOWLEDGE CENTRE
+            </p>
+
+            <h3 id="wellnessGuideTitle">
+                Guide Title
+            </h3>
+        </div>
+
+        <button type="button"
+                class="wellness-dialog__close"
+                aria-label="Close article">
+
+            <i class="fas fa-times"></i>
+
+        </button>
+
+    </div>
+
+
+    <div id="wellnessGuideContent"
+         class="wellness-dialog__content">
+    </div>
+
+
+    <div class="wellness-dialog__footer">
+
+        <a href="#appointment"
+           id="wellnessGuideAppointmentLink"
+           class="wellness-guide__button primary-button">
+
+            Ask About a Consultation →
+
+        </a>
+
+    </div>
+
+</dialog>
+
+
 </section>
+
 
 <section class="testimonials" id="testimonials">
   <div class="section-header">
@@ -626,7 +1011,7 @@
     </div>
   </section>
 
-  
+
   <footer class="footer">
   <div class="footer-container">
     <!-- Brand & Social -->
